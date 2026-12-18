@@ -13,7 +13,7 @@ from dataclasses import dataclass
 # Single mark (I) = 1, Double mark (II) = 0
 PRINCIPAL_ODU: List[Dict] = [
     {"bits": 0b1111, "name": "Eji Ogbe", "short": "Ogbe", "meaning_hint": "Light, beginnings, clarity"},
-    {"bits": 0b0000, "name": "Oyku Meji", "short": "Oyku", "meaning_hint": "Darkness, endings, rest, transition"},
+    {"bits": 0b0000, "name": "Oyeku Meji", "short": "Oyeku", "meaning_hint": "Darkness, endings, rest, transition"},
     {"bits": 0b0110, "name": "Iwori Meji", "short": "Iwori", "meaning_hint": "Insight, contemplation"},
     {"bits": 0b1001, "name": "Odi Meji", "short": "Odi", "meaning_hint": "Sealing, containment"},
     {"bits": 0b1100, "name": "Irosun Meji", "short": "Irosun", "meaning_hint": "Memory, protection of the head"},
@@ -106,7 +106,7 @@ def demo():
         print(cast_random())
     print("\n--- Example: Eji Ogbe (all open) ---")
     print(make_odu(0b1111, 0b1111))
-    print("\n--- Example: Oyku Meji (all closed) ---")
+    print("\n--- Example: Oyeku Meji (all closed) ---")
     print(make_odu(0b0000, 0b0000))
     print("\n--- From binary string '11110000' ---")
     print(from_binary_string("11110000"))
