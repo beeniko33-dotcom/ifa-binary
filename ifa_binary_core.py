@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Ifa Binary Core – Prototype
+Ifa Binary Core
 Structural encoding, casting simulation, and basic lookup for the 256 Odu.
 Educational / research tool only. Does NOT perform traditional Ifa consultation.
 """
@@ -76,7 +76,8 @@ def cast_random() -> OduSign:
 
 
 def from_binary_string(bin_str: str) -> OduSign:
-    cleaned = bin_str.replace(" ", "").replace("|", "").replace("I", "1").replace("II", "0")
+    """Parse an 8-bit binary string. Accepts optional spaces or pipes. Digits must be 0/1 only."""
+    cleaned = bin_str.replace(" ", "").replace("|", "").strip()
     if len(cleaned) != 8 or any(c not in "01" for c in cleaned):
         raise ValueError("Expected 8-bit binary string (0/1)")
     return make_odu(int(cleaned[:4], 2), int(cleaned[4:], 2))
@@ -104,10 +105,6 @@ def demo():
     print("\n--- Random Cast Simulation ---")
     for _ in range(5):
         print(cast_random())
-    print("\n--- Example: Eji Ogbe (all open) ---")
-    print(make_odu(0b1111, 0b1111))
-    print("\n--- Example: Oyeku Meji (all closed) ---")
-    print(make_odu(0b0000, 0b0000))
     print("\n--- From binary string '11110000' ---")
     print(from_binary_string("11110000"))
 
