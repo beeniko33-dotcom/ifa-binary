@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Ifa Minimal Knowledge Graph Schema (Prototype)",
+  "description": "Structural + provenance-ready schema for storing Odu metadata and ethically sourced material. No full ese corpus included.",
+  "type": "object",
+  "properties": {
+    "version": { "type": "string" },
+    "encoding_standard": { "type": "string" },
+    "odu_nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "right_leg", "left_leg", "full_name", "is_meji"],
+        "properties": {
+          "id": { "type": "integer", "minimum": 0, "maximum": 255 },
+          "right_leg": { "type": "integer", "minimum": 0, "maximum": 15 },
+          "left_leg": { "type": "integer", "minimum": 0, "maximum": 15 },
+          "full_name": { "type": "string" },
+          "is_meji": { "type": "boolean" },
+          "binary_8bit": { "type": "string" },
+          "traditional_names": { "type": "array", "items": { "type": "string" } },
+          "themes": { "type": "array", "items": { "type": "string" } },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "verse_nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "odu_id", "access_tier", "provenance"],
+        "properties": {
+          "id": { "type": "string" },
+          "odu_id": { "type": "integer" },
+          "text_yoruba": { "type": "string" },
+          "text_english": { "type": "string" },
+          "access_tier": { "enum": ["public", "community", "restricted"] },
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "source": { "type": "string" },
+              "recorder": { "type": "string" },
+              "date": { "type": "string" },
+              "lineage_or_permission": { "type": "string" },
+              "notes": { "type": "string" }
+            }
+          },
+          "themes": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "ethical_notes": {
+      "type": "string",
+      "default": "All verse material must carry clear provenance and respect traditional custodianship. This schema supports permission tiers. Restricted material should be encrypted at rest and access-controlled."
+    }
+  }
+}
