@@ -15,52 +15,119 @@
       </div>
       <div class="badge">Educational / Research Only</div>
     </header>
+
     <section class="disclaimer">
-      <strong>Important:</strong> This is a computational study tool. It does <em>not</em> perform traditional Ifa consultation.
+      <strong>Important:</strong> This is a computational study tool. It does
+      <em>not</em> perform traditional Ifa consultation, does not contain the living ese corpus,
+      and does not replace a trained babalawo or iyanifa.
     </section>
+
     <main class="grid">
       <section class="panel">
-        <h2>Cast & Lookup</h2>
+        <h2>Cast &amp; Lookup</h2>
         <div class="actions">
           <button id="btn-random" class="btn primary">Random Cast</button>
           <button id="btn-opele" class="btn">Cast Opele</button>
           <button id="btn-clear" class="btn ghost">Clear</button>
         </div>
+
         <div class="form-row">
-          <div class="field"><label>Right (0–15)</label><input type="number" id="right" min="0" max="15" value="15" /></div>
-          <div class="field"><label>Left (0–15)</label><input type="number" id="left" min="0" max="15" value="15" /></div>
+          <div class="field">
+            <label for="right">Right leg (0–15)</label>
+            <input type="number" id="right" min="0" max="15" value="15" />
+          </div>
+          <div class="field">
+            <label for="left">Left leg (0–15)</label>
+            <input type="number" id="left" min="0" max="15" value="15" />
+          </div>
           <button id="btn-specific" class="btn">Create Odu</button>
         </div>
+
         <div class="form-row">
-          <div class="field grow"><label>8-bit Binary</label><input type="text" id="binary-input" placeholder="11111111" maxlength="16" /></div>
+          <div class="field grow">
+            <label for="binary-input">8-bit binary</label>
+            <input type="text" id="binary-input" placeholder="11111111" maxlength="16" />
+          </div>
           <button id="btn-decode" class="btn">Decode</button>
         </div>
+
         <div id="result" class="result-card hidden">
-          <div class="result-header"><h3 id="result-name">—</h3><span id="result-meji" class="pill hidden">Meji</span></div>
-          <div class="marks-display">
-            <div class="leg"><span class="leg-label">Right</span><div id="right-marks" class="marks"></div><small id="right-name"></small></div>
-            <div class="leg"><span class="leg-label">Left</span><div id="left-marks" class="marks"></div><small id="left-name"></small></div>
+          <div class="result-header">
+            <h3 id="result-name">—</h3>
+            <span id="result-meji" class="pill hidden">Meji</span>
           </div>
-          <div class="meta"><div><span class="label">Binary</span> <code id="result-binary">—</code></div><div><span class="label">Integer</span> <code id="result-int">—</code></div></div>
+          <div class="marks-display">
+            <div class="leg">
+              <span class="leg-label">Right</span>
+              <div id="right-marks" class="marks"></div>
+              <small id="right-name"></small>
+            </div>
+            <div class="leg">
+              <span class="leg-label">Left</span>
+              <div id="left-marks" class="marks"></div>
+              <small id="left-name"></small>
+            </div>
+          </div>
+          <div class="meta">
+            <div><span class="label">Binary</span> <code id="result-binary">—</code></div>
+            <div><span class="label">Integer</span> <code id="result-int">—</code></div>
+          </div>
           <div id="hints" class="hints"></div>
         </div>
       </section>
+
       <section class="panel">
-        <h2>16 Principal Odu (Meji)</h2>
-        <div id="meji-list" class="meji-list"><div class="loading">Loading…</div></div>
+        <h2>Ikin (16 nuts)</h2>
+        <p class="muted-line">One or two left in the hand are kept. Other counts are set aside.</p>
+        <div class="actions">
+          <button id="btn-ikin" class="btn primary">Draw</button>
+          <button id="btn-ikin-reset" class="btn ghost">New figure</button>
+        </div>
+        <p id="ikin-status" class="hints">0 of 8 marks</p>
+        <div class="marks-display">
+          <div class="leg">
+            <span class="leg-label">Right</span>
+            <div id="ikin-right" class="marks">· · · ·</div>
+          </div>
+          <div class="leg">
+            <span class="leg-label">Left</span>
+            <div id="ikin-left" class="marks">· · · ·</div>
+          </div>
+        </div>
       </section>
     </main>
+
     <section class="panel">
       <h2>Name + birth moment</h2>
+      <p class="muted-line">Study map only. Sun sector → right leg; Moon elongation + name letter-sum → left leg. Time as UTC.</p>
       <form id="sky-form" class="form-row">
-        <div class="field grow"><label>Name</label><input name="name" required placeholder="Full name" /></div>
-        <div class="field"><label>Date</label><input name="birth" type="date" required /></div>
-        <div class="field"><label>Time UTC</label><input name="time" type="time" value="12:00" /></div>
+        <div class="field grow">
+          <label for="sky-name">Name</label>
+          <input id="sky-name" name="name" required placeholder="Full name" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="sky-date">Date</label>
+          <input id="sky-date" name="birth" type="date" required />
+        </div>
+        <div class="field">
+          <label for="sky-time">Time UTC</label>
+          <input id="sky-time" name="time" type="time" value="12:00" />
+        </div>
         <button type="submit" class="btn primary">Find Odu</button>
       </form>
       <div id="sky-out" class="hints"></div>
     </section>
-    <footer class="footer"><p>Ifa Binary v0.3 · Structural study tool · Not a substitute for traditional practice</p></footer>
+
+    <section class="panel">
+      <h2>16 Principal Odu (Meji)</h2>
+      <div id="meji-list" class="meji-list">
+        <div class="loading">Loading…</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Ifa Binary v0.3 · Structural study tool · Not a substitute for traditional practice</p>
+    </footer>
   </div>
   <script src="/static/app.js"></script>
 </body>

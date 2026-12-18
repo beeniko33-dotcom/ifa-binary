@@ -33,6 +33,7 @@ h1 { font-size:1.75rem; }
 .meta .label { color:var(--muted); margin-right:0.4rem; }
 .meta code { background:var(--surface-2); padding:0.15rem 0.45rem; border-radius:4px; }
 .hints { font-size:0.85rem; color:var(--muted); }
+.muted-line { font-size:0.85rem; color:var(--muted); margin-bottom:0.75rem; }
 .meji-list { max-height:420px; overflow-y:auto; display:flex; flex-direction:column; gap:0.35rem; }
 .meji-item { display:grid; grid-template-columns:48px 1fr auto; gap:0.6rem; align-items:center; padding:0.55rem 0.7rem; border-radius:8px; cursor:pointer; }
 .meji-item:hover { background:var(--surface-2); }
